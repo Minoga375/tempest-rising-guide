@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempest Rising — Tactics & Strategy Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00e5ff;
+            --secondary: #ff3d00;
+            --accent: #ffd600;
+            --dark: #0a0e17;
+            --darker: #060911;
+            --card-bg: rgba(10, 14, 23, 0.85);
+            --border-glow: rgba(0, 229, 255, 0.3);
+            --text: #e0e6ed;
+            --text-dim: #8892a4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated background */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background:
+                linear-gradient(180deg, rgba(6, 9, 17, 0.7) 0%, rgba(6, 9, 17, 0.85) 50%, var(--darker) 100%),
+                url('https://image.qwenlm.ai/generated-images/c54eb137-9779-424b-ad10-096fa92633f6/_result.png') center center / cover no-repeat;
+            border-bottom: 1px solid var(--border-glow);
+        }
+
+        .header-badge {
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 5px rgba(0, 229, 255, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.6); }
+        }
+
+        .logo-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), #ffffff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .logo-subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1rem, 3vw, 1.8rem);
+            color: var(--secondary);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .header-desc {
+            max-width: 600px;
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            margin-bottom: 3rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--primary);
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6, 9, 17, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-glow);
+            padding: 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-link {
+            padding: 1rem 1.5rem;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: rgba(0, 229, 255, 0.05);
+        }
+
+        /* Sections */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--secondary);
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 0 auto;
+        }
+
+        /* Tactic Cards */
+        .tactics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .tactic-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            border-radius: 4px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .tactic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+        }
+
+        .tactic-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 229, 255, 0.1);
+        }
+
+        .tactic-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tactic-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .tactic-card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .tactic-card .tactic-number {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(0, 229, 255, 0.07);
+        }
+
+        /* Unit Counter Table */
+        .counter-section {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .counter-header {
+            background: linear-gradient(90deg, rgba(0, 229, 255, 0.1), transparent);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+        }
+
+        .counter-header h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .counter-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .counter-table th {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 214, 0, 0.1);
+        }
+
+        .counter-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 0.95rem;
+        }
+
+        .counter-table tr:hover td {
+            background: rgba(0, 229, 255, 0.03);
+        }
+
+        .counter-table .unit-name {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .counter-table .counter-unit {
+            color: var(--primary);
+        }
+
+        .counter-table .strategy-note {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .effectiveness {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 2px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .eff-high {
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--primary);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+        }
+
+        .eff-med {
+            background: rgba(255, 214, 0, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(255, 214, 0, 0.3);
+        }
+
+        /* Phases Section */
+        .phases-timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .phases-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .phase-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .phase-item::before {
+            content: '';
+            position: absolute;
+            left: -3.55rem;
+            top: 2rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .phase-item h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .phase-time {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            color: var(--secondary);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .phase-item p {
+            color: var(--text-dim);
+            line-height: 1.8;
+        }
+
+        .phase-item ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .phase-item ul li {
+            padding: 0.4rem 0;
+            color: var(--text-dim);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .phase-item ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Faction Section */
+        .faction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .faction-card {
+            background: var(--card-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+        }
+
+        .faction-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .faction-card-header {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .faction-card-header.human {
+            background: linear-gradient(135deg, rgba(0, 100, 255, 0.15), rgba(0, 229, 255, 0.05));
+            border-bottom: 2px solid rgba(0, 150, 255, 0.3);
+        }
+
+        .faction-card-header.empire {
+            background: linear-gradient(135deg, rgba(255, 61, 0, 0.15), rgba(255, 214, 0, 0.05));
+            border-bottom: 2px solid rgba(255, 61, 0, 0.3);
+        }
+
+        .faction-card-header h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .human h3 { color: #4da6ff; }
+        .empire h3 { color: var(--secondary); }
+
+        .faction-card-body {
+            padding: 2rem;
+        }
+
+        .faction-card-body h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .faction-card-body p {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .strength-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            margin: 0.2rem;
+            border-radius: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .strength-tag.blue {
+            background: rgba(77, 166, 255, 0.1);
+            border: 1px solid rgba(77, 166, 255, 0.3);
+            color: #4da6ff;
+        }
+
+        .strength-tag.red {
+            background: rgba(255, 61, 0, 0.1);
+            border: 1px solid rgba(255, 61, 0, 0.3);
+            color: var(--secondary);
+        }
+
+        /* Pro Tips */
+        .pro-tips {
+            background: linear-gradient(135deg, rgba(255, 214, 0, 0.05), rgba(255, 61, 0, 0.05));
+            border: 1px solid rgba(255, 214, 0, 0.2);
+            border-radius: 4px;
+            padding: 3rem;
+        }
+
+        .pro-tips h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .tip-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .tip-list li .tip-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .tip-list li .tip-text {
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .tip-list li .tip-text strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(0, 229, 255, 0.1);
+            background: var(--darker);
+        }
+
+        footer p {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        footer .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--primary);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tactics-grid {
+                grid-template-columns: 1fr;
+            }
+            .faction-grid {
+                grid-template-columns: 1fr;
+            }
+            .phases-timeline {
+                padding-left: 2rem;
+            }
+            .phase-item::before {
+                left: -2.55rem;
+            }
+            .counter-table {
+                font-size: 0.85rem;
+            }
+            .counter-table th, .counter-table td {
+                padding: 0.8rem;
+            }
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--darker);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 229, 255, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 229, 255, 0.5);
+        }
+
+        /* Tab system for factions */
+        .tab-container {
+            margin-top: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 0;
+            margin-bottom: 0;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-dim);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .tab-btn.active {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            border-top: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <!-- Hero Header -->
+    <header>
+        <span class="header-badge">Classified Briefing // Field Manual v2.4</span>
+        <h1 class="logo-title">TEMPEST RISING</h1>
+        <p class="logo-subtitle">Tactics & Strategy Guide</p>
+        <p class="header-desc">
+            Master the art of war. This field guide covers essential tactics, unit counters,
+            and battle strategies to crush your enemies on the battlefield.
+        </p>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#core-tactics" class="nav-link">Core Tactics</a>
+            <a href="#game-phases" class="nav-link">Game Phases</a>
+            <a href="#unit-counters" class="nav-link">Unit Counters</a>
+            <a href="#factions" class="nav-link">Factions</a>
+            <a href="#pro-tips" class="nav-link">Pro Tips</a>
+        </div>
+    </nav>
+
+    <!-- Core Tactics -->
+    <section id="core-tactics">
+        <div class="section-header">
+            <span class="section-number">// 01</span>
+            <h2 class="section-title">Core Battle Tactics</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="tactics-grid">
+            <div class="tactic-card">
+                <span class="tactic-number">01</span>
+                <div class="tactic-icon">⚡</div>
+                <h3>Rush & Deny</h3>
+                <p>Build a fast attack force early and push before your opponent can establish defenses. Deny them expansion sites and resource nodes. Speed is your greatest weapon — overwhelm before they react.</p>
+            </div>
+            <div class="tactic-card">
+                <span class="tactic-number">02</span>
+                <div class="tactic-icon">🛡️</div>
+                <h3>Turtle & Tech</h3>
+                <p>Fortify your base with layered defenses, expand your economy safely, and tech up to powerful late-game units. Let the enemy break themselves against your walls, then crush them with superior technology.</p>
+            </div>
+            <div class="tactic-card">
+                <span class="tactic-number">03</span>
+                <div class="tactic-icon">🔄</div>
+                <h3>Multi-Prong Attack</h3>
+                <p>Never attack from a single direction. Send forces to multiple entry points simultaneously. Force your enemy to split their army — divided forces are destroyed forces. Use transports for flanking maneuvers.</p>
+            </div>
+            <div class="tactic-card">
+                <span class="tactic-number">04</span>
+                <div class="tactic-icon">🎯</div>
+                <h3>Focus Fire Priority</h3>
+                <p>Concentrate fire on high-value targets first. Eliminate enemy spellcasters, artillery, and production structures. Never spread damage across multiple targets — focus kills are efficient kills.</p>
+            </div>
+            <div class="tactic-card">
+                <span class="tactic-number">05</span>
+                <div class="tactic-icon">👁️</div>
+                <h3>Scout & Adapt</h3>
+                <p>Information wins wars. Constantly scout your enemy's base composition. Adapt your build order to counter what they're producing. A well-timed counter-unit composition is worth more than any micro skill.</p>
+            </div>
+            <div class="tactic-card">
+                <span class="tactic-number">06</span>
+                <div class="tactic-icon">💀</div>
+                <h3>Harass & Starve</h3>
+                <p>Send small raiding parties to destroy enemy harvesters and supply lines. A starving economy means a starving army. Even 2-3 fast units disrupting resource gathering can snowball into a decisive advantage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Phases -->
+    <section id="game-phases">
+        <div class="section-header">
+            <span class="section-number">// 02</span>
+            <h2 class="section-title">Battle Phases</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="phases-timeline">
+            <div class="phase-item">
+                <h3>Phase 1 — Early Game</h3>
+                <span class="phase-time">0:00 — 3:00</span>
+                <p>The opening sets the tone for the entire match. Every second counts.</p>
+                <ul>
+                    <li>Build your economy immediately — queue workers non-stop</li>
+                    <li>Scout enemy base within the first 60 seconds</li>
+                    <li>Decide your strategy: rush, expand, or tech based on map and matchup</li>
+                    <li>Build a small defensive force to prevent early harassment</li>
+                    <li>Secure any map control points or resource bonuses</li>
+                </ul>
+            </div>
+            <div class="phase-item">
+                <h3>Phase 2 — Mid Game</h3>
+                <span class="phase-time">3:00 — 8:00</span>
+                <p>This is where games are won or lost. Map control and army composition matter most.</p>
+                <ul>
+                    <li>Expand to a second (or third) resource base</li>
+                    <li>Transition into mid-game unit composition with counters</li>
+                    <li>Apply constant pressure — never let your opponent farm peacefully</li>
+                    <li>Use combined arms: mix infantry, vehicles, and support units</li>
+                    <li>Control the map's central areas and chokepoints</li>
+                </ul>
+            </div>
+            <div class="phase-item">
+                <h3>Phase 3 — Late Game</h3>
+                <span class="phase-time">8:00+</span>
+                <p>Endgame execution. One mistake can cost everything. Stay sharp.</p>
+                <ul>
+                    <li>Build experimental or elite-tier units if available</li>
+                    <li>Max out your army supply — fill every unit slot</li>
+                    <li>Coordinate multi-prong attacks to overwhelm defenses</li>
+                    <li>Target enemy production and economy in final pushes</li>
+                    <li>Maintain micro control during engagements — pull damaged units back</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unit Counters -->
+    <section id="unit-counters">
+        <div class="section-header">
+            <span class="section-number">// 03</span>
+            <h2 class="section-title">Unit Counter Chart</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="counter-section">
+            <div class="counter-header">
+                <h3>⚔️ Know Your Counters — Rock-Paper-Scissors of War</h3>
+            </div>
+            <table class="counter-table">
+                <thead>
+                    <tr>
+                        <th>Enemy Unit</th>
+                        <th>Best Counter</th>
+                        <th>Alternative</th>
+                        <th>Effectiveness</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="unit-name">Light Infantry</td>
+                        <td class="counter-unit">Flame Units / AoE</td>
+                        <td>Scatter guns</td>
+                        <td><span class="effectiveness eff-high">HIGH</span></td>
+                        <td class="strategy-note">AoE melts grouped infantry</td>
+                    </tr>
+                    <tr>
+                        <td class="unit-name">Heavy Tanks</td>
+                        <td class="counter-unit">Anti-Armor Vehicles</td>
+                        <td>Bomber aircraft</td>
+                        <td><span class="effectiveness eff-high">HIGH</span></td>
+                        <td class="strategy-note">Flanking shots deal bonus damage</td>
+                    </tr>
+                    <tr>
+                        <td class="unit-name">Aircraft</td>
+                        <td class="counter-unit">AA Turrets / Missile Units</td>
+                        <td>Fighters</td>
+                        <td><span class="effectiveness eff-high">HIGH</span></td>
+                        <td class="strategy-note">Stack AA for air superiority</td>
+                    </tr>
+                    <tr>
+                        <td class="unit-name">Artillery</td>
+                        <td class="counter-unit">Fast Flankers / Scouts</td>
+                        <td>Stealth units</td>
+                        <td><span class="effectiveness eff-high">HIGH</span></td>
+                        <td class="strategy-note">Artillery can't target up close</td>
+                    </tr>
+                    <tr>
+                        <td class="unit-name">Naval Units</td>
+                        <td class="counter-unit">Submarines / Torpedo Boats</td>
+                        <td>Coastal artillery</td>
+                        <td><span class="effectiveness eff-med">MED</span></td>
+                        <td class="strategy-note">Control sea lanes first</td>
+                    </tr>
+                    <tr>
+                        <td class="unit-name">Hero / Commander</td>
+                        <td class="counter-unit">Focus Fire (All Units)</td>
+                        <td>Sniper / Assassin</td>
+                        <td><span class="effectiveness eff-high">HIGH</span></td>
+                        <td class="strategy-note">Priority target — eliminate ASAP</td>
+                    </tr>
+                    <tr>
+                        <td class="unit-name">Swarm / Horde</td>
+                        <td class="counter-unit">Splash Damage / Flame</td>
+                        <td>Area denial</td>
+                        <td><span class="effectiveness eff-high">HIGH</span></td>
+                        <td class="strategy-note">Never use single-target on swarms</td>
+                    </tr>
+                    <tr>
+                        <td class="unit-name">Stealth Units</td>
+                        <td class="counter-unit">Detection Units / Sensors</td>
+                        <td>AoE blind fire</td>
+                        <td><span class="effectiveness eff-med">MED</span></td>
+                        <td class="strategy-note">Always keep detection in army</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Factions -->
+    <section id="factions">
+        <div class="section-header">
+            <span class="section-number">// 04</span>
+            <h2 class="section-title">Faction Strategies</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="faction-grid">
+            <div class="faction-card">
+                <div class="faction-card-header human">
+                    <h3>🔷 HUMAN ALLIANCE</h3>
+                </div>
+                <div class="faction-card-body">
+                    <h4>Playstyle</h4>
+                    <p>Balanced and versatile. The Human Alliance excels at adaptable compositions and strong defensive play. Their units are reliable all-rounders with no major weaknesses.</p>
+
+                    <h4>Key Strategy</h4>
+                    <p>Use combined arms tactics. Mix infantry screens with armored vehicles and air support. Their strength is in flexibility — adapt your composition to counter any threat.</p>
+
+                    <h4>Win Condition</h4>
+                    <p>Out-macro your opponent with superior economy, then overwhelm with a well-rounded deathball that has answers for everything.</p>
+
+                    <div style="margin-top: 1.5rem;">
+                        <span class="strength-tag blue">Versatile</span>
+                        <span class="strength-tag blue">Strong Defense</span>
+                        <span class="strength-tag blue">Combined Arms</span>
+                        <span class="strength-tag blue">Economy</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faction-card">
+                <div class="faction-card-header empire">
+                    <h3>🔶 THE EMPIRE</h3>
+                </div>
+                <div class="faction-card-body">
+                    <h4>Playstyle</h4>
+                    <p>Aggressive and powerful. The Empire favors overwhelming firepower and elite units. Their forces hit harder but cost more — quality over quantity.</p>
+
+                    <h4>Key Strategy</h4>
+                    <p>Strike fast and hard. Use superior unit power to win engagements decisively. Push advantages immediately after winning a fight — don't let the enemy recover.</p>
+
+                    <h4>Win Condition</h4>
+                    <p>Win the early-mid game through aggressive pushes. Use powerful experimental units to break through fortified positions and end the game before the enemy scales.</p>
+
+                    <div style="margin-top: 1.5rem;">
+                        <span class="strength-tag red">Aggression</span>
+                        <span class="strength-tag red">Firepower</span>
+                        <span class="strength-tag red">Elite Units</span>
+                        <span class="strength-tag red">Push Power</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pro Tips -->
+    <section id="pro-tips">
+        <div class="section-header">
+            <span class="section-number">// 05</span>
+            <h2 class="section-title">Commander's Pro Tips</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="pro-tips">
+            <h3>⚠️ Advanced Tactics for Victory</h3>
+            <ul class="tip-list">
+                <li>
+                    <span class="tip-icon">🗺️</span>
+                    <div class="tip-text">
+                        <strong>Map Control is King</strong>
+                        Control resource points and deny them from the enemy. A player with 2x resources will always win a war of attrition.
+                    </div>
+                </li>
+                <li>
+                    <span class="tip-icon">⏱️</span>
+                    <div class="tip-text">
+                        <strong>Never Stop Building</strong>
+                        Your production facilities should always be queuing units. Idle factories = wasted potential. APM on production matters.
+                    </div>
+                </li>
+                <li>
+                    <span class="tip-icon">🎮</span>
+                    <div class="tip-text">
+                        <strong>Hotkeys Are Essential</strong>
+                        Bind your critical actions to hotkeys. Build queues, control groups, and attack-move commands should be muscle memory.
+                    </div>
+                </li>
+                <li>
+                    <span class="tip-icon">🔀</span>
+                    <div class="tip-text">
+                        <strong>Attack-Move > Direct Move</strong>
+                        Use attack-move (A+click) to send forces. Units will engage enemies along the path automatically — no missed fights.
+                    </div>
+                </li>
+                <li>
+                    <span class="tip-icon">🏗️</span>
+                    <div class="tip-text">
+                        <strong>Build Order Optimization</strong>
+                        Memorize 2-3 build orders per matchup. A tight opening build gives you an economic or military edge from minute one.
+                    </div>
+                </li>
+                <li>
+                    <span class="tip-icon">🧠</span>
+                    <div class="tip-text">
+                        <strong>Play the Player, Not Just the Game</strong>
+                        If your opponent always rushes, build early defenses. If they turtle, expand and out-tech them. Adapt to their habits.
+                    </div>
+                </li>
+                <li>
+                    <span class="tip-icon">💡</span>
+                    <div class="tip-text">
+                        <strong>Use Fog of War</strong>
+                        Move units through unexplored areas for surprise attacks. Stealth and flanking through fog can win games against superior forces.
+                    </div>
+                </li>
+                <li>
+                    <span class="tip-icon">🔄</span>
+                    <div class="tip-text">
+                        <strong>Retreat to Re-engage</strong>
+                        Pull wounded units back instead of losing them. A damaged unit that survives is still contributing — dead units are not.
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-logo">TEMPEST RISING</p>
+        <p>Tactics & Strategy Field Guide — For Commanders, By Commanders</p>
+        <p style="margin-top: 0.5rem; opacity: 0.5;">Fan-made guide. Tempest Rising © Tempest Games.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.tactic-card, .phase-item, .faction-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Active nav highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+                link.style.borderBottomColor = 'transparent';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.color = 'var(--primary)';
+                    link.style.borderBottomColor = 'var(--primary)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
